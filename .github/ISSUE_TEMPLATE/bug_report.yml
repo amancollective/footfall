@@ -1,0 +1,34 @@
+name: Something's broken
+description: Footfall isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - The embed block in Notion
+        - The script for custom domains
+        - Counting views and readers
+        - The dashboard
+        - Sharing stats
+        - Running it on a server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say how the page is published (notion.site or your own domain), where the embed sits on the page, and what Footfall showed. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Node 22 on Render, Docker on a VPS

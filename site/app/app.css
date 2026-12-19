@@ -1,0 +1,50 @@
+.login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.login-card { width: min(400px, 100%); display: grid; gap: 14px; }
+.logo { height: 30px; width: auto; display: block; }
+.top { display: flex; align-items: center; gap: 16px; padding: 14px clamp(16px, 3vw, 40px); border-bottom: 1px solid var(--line); flex-wrap: wrap; background: var(--bg); }
+.top .right { margin-left: auto; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.top select { width: auto; padding: 6px 10px; }
+.demo-note { background: var(--ember-soft); color: var(--ink); text-align: center; padding: 8px 16px; font-size: 14px; }
+.main { padding: 28px clamp(16px, 3vw, 40px) 60px; max-width: 1120px; margin: 0 auto; display: grid; gap: 20px; }
+.row-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+form.card { display: grid; gap: 14px; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+legend { font-weight: 600; margin-bottom: 6px; }
+.pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.page-card { all: unset; box-sizing: border-box; cursor: pointer; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 10px; }
+.page-card:hover { border-color: var(--line2); box-shadow: 0 6px 20px rgba(25, 25, 25, .06); }
+.page-card:focus-visible { outline: 3px solid var(--ember); }
+.page-card .name { font: 400 22px/1.15 'Instrument Serif', Georgia, serif; }
+.page-card .nums { display: flex; gap: 18px; font-size: 14px; color: var(--body); }
+.page-card .nums b { display: block; font: 400 20px 'JetBrains Mono', monospace; color: var(--ink); }
+.spark { width: 100%; height: 40px; display: block; }
+.spark rect { fill: var(--ember); }
+.badge { justify-self: start; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: var(--soft); color: var(--body); }
+.empty { text-align: center; padding: 48px 20px; display: grid; gap: 10px; justify-items: center; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 2px; color: var(--body); font-size: 14px; }
+.tile .n { font: 400 28px 'JetBrains Mono', monospace; color: var(--ink); }
+.chart { width: 100%; height: 220px; display: block; }
+.chart .v { fill: var(--ember); }
+.chart .r { fill: var(--ink); opacity: .82; }
+.chart text { font: 12px 'Instrument Sans', sans-serif; fill: var(--mute); }
+.chart line { stroke: var(--line); }
+.legend { display: flex; gap: 16px; font-size: 13.5px; color: var(--body); margin-top: 6px; }
+.legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend .lv::before { background: var(--ember); } .legend .lr::before { background: var(--ink); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.bars { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 9px; }
+.bars li { display: grid; gap: 3px; }
+.bars .label { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.bars .label span:last-child { font-family: 'JetBrains Mono', monospace; color: var(--body); font-size: 13px; }
+.bars .track { height: 6px; background: var(--soft); border-radius: 99px; overflow: hidden; }
+.bars .fill { height: 100%; background: var(--ember); border-radius: 99px; }
+.hours { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; align-items: end; height: 80px; margin-top: 12px; }
+.hours div { background: var(--ember); border-radius: 3px 3px 0 0; min-height: 2px; }
+.hours-axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--mute); margin-top: 4px; }
+.steps { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.note { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: 14px; color: var(--body); margin: 10px 0 0; }
+.detail-head h1 { margin-bottom: 4px; }
+.detail-head a { font-size: 14px; word-break: break-all; }
+@media (max-width: 640px) { .top .right { margin-left: 0; } h1 { font-size: 28px; } }

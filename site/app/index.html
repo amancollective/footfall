@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Footfall</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../app/app.css">
+</head>
+<body>
+  <div id="login" class="login" hidden>
+    <form id="login-form" class="card login-card" novalidate>
+      <img src="../logo.svg" alt="Footfall" class="logo" width="99" height="30">
+      <p id="login-lead" class="quiet">Sign in to see who's reading your pages.</p>
+      <label>Password <input id="login-password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+  </div>
+
+  <div id="dash" hidden>
+    <p id="demo-note" class="demo-note" hidden>This is a demo with made-up numbers. Nothing you change here is saved.</p>
+    <header class="top">
+      <a id="home-link" href="#" aria-label="All pages"><img src="../logo.svg" alt="Footfall" class="logo" width="99" height="30"></a>
+      <div class="right">
+        <select id="range" aria-label="Time span">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+          <option value="365">Last 12 months</option>
+        </select>
+        <button id="settings-btn" class="btn small" type="button">Settings</button>
+        <button id="logout" class="btn small" type="button" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- All pages -->
+      <section id="home" hidden>
+        <div class="row-head">
+          <div>
+            <h1>Your pages</h1>
+            <p class="quiet" id="home-lead">Views and readers over the last 30 days.</p>
+          </div>
+          <button id="add-page" class="btn primary" type="button">Track a page</button>
+        </div>
+
+        <form id="page-form" class="card" hidden novalidate>
+          <h2 id="pf-title">Track a page</h2>
+          <label>Name <span class="hint">For you only, like "Pricing" or "Job board".</span><input name="name" maxlength="80" required></label>
+          <fieldset>
+            <legend>How is it published?</legend>
+            <label class="check"><input type="radio" name="kind" value="embed" checked> <span>On Notion (yourname.notion.site)<br><span class="hint">You'll add an embed block to the page.</span></span></label>
+            <label class="check"><input type="radio" name="kind" value="script"> <span>On my own domain, through Super, Fruition or similar<br><span class="hint">You'll add one line to the site's custom code. Counts every page on the site.</span></span></label>
+          </fieldset>
+          <label>Page link <span class="hint">Optional, so you can open it from here.</span><input name="url" type="url" placeholder="https://yourname.notion.site/Pricing"></label>
+          <label>Only count views on these sites <span class="hint">Optional. Stops someone copying your embed into their own page. Separate with commas.</span><input name="hosts" placeholder="yourname.notion.site"></label>
+          <label class="check"><input type="checkbox" name="showCount"> <span>Let the embed show a public view count<br><span class="hint">Anyone with the page's code could then see its total views.</span></span></label>
+          <p id="pf-error" class="error" role="alert" hidden></p>
+          <div class="actions"><button class="btn primary" type="submit">Save</button><button id="pf-cancel" class="btn" type="button">Cancel</button></div>
+        </form>
+
+        <div id="pages" class="pages"></div>
+        <div id="empty" class="card empty" hidden>
+          <h2>No pages yet</h2>
+          <p class="quiet">Track your first Notion page. It takes one embed block.</p>
+        </div>
+      </section>
+
+      <!-- One page -->
+      <section id="detail" hidden>
+        <div class="row-head detail-head">
+          <div>
+            <button id="back" class="btn link" type="button">← All pages</button>
+            <h1 id="d-name"></h1>
+            <a id="d-url" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+          </div>
+          <div class="actions" id="d-actions">
+            <a id="export" class="btn small" href="#" download>Download CSV</a>
+            <button id="edit-page" class="btn small" type="button">Edit</button>
+            <button id="delete-page" class="btn small danger" type="button">Stop tracking</button>
+          </div>
+        </div>
+
+        <div class="tiles">
+          <div class="tile"><span class="n" id="d-views">0</span>views</div>
+          <div class="tile"><span class="n" id="d-readers">0</span>readers</div>
+          <div class="tile"><span class="n" id="d-end">–</span>reached the end</div>
+          <div class="tile"><span class="n" id="d-per">–</span>views per reader</div>
+        </div>
+
+        <div class="card">
+          <h2>Day by day</h2>
+          <svg id="chart" class="chart" role="img" aria-label="Views and readers each day"></svg>
+          <div class="legend"><span class="lv">Views</span><span class="lr">Readers</span></div>
+        </div>
+
+        <div class="split">
+          <div class="card"><h3>Devices</h3><ul class="bars" id="d-devices"></ul></div>
+          <div class="card"><h3>Browsers</h3><ul class="bars" id="d-browsers"></ul></div>
+          <div class="card"><h3>Countries</h3><ul class="bars" id="d-countries"></ul><p id="countries-note" class="note" hidden>Countries show when Footfall runs behind Cloudflare, Vercel or another host that adds a country to each visit.</p></div>
+          <div class="card"><h3>Where readers came from</h3><ul class="bars" id="d-sources"></ul><p id="sources-note" class="note" hidden>Notion doesn't tell an embed where a reader came from. Publish on your own domain with the script to see sources.</p></div>
+          <div class="card" id="paths-box" hidden><h3>Pages on the site</h3><ul class="bars" id="d-paths"></ul></div>
+          <div class="card"><h3>Time of day</h3><div class="hours" id="hours"></div><div class="hours-axis"><span>midnight</span><span>6am</span><span>noon</span><span>6pm</span><span>11pm</span></div><p class="mute" id="tz-note"></p></div>
+        </div>
+
+        <div class="card" id="install">
+          <h2>Set it up</h2>
+          <div id="install-embed">
+            <ol class="steps">
+              <li>Open the page in Notion, type <b>/embed</b> near the top, and paste this link:</li>
+            </ol>
+            <div class="copy-row"><pre class="code" id="embed-top"></pre><button class="btn small" type="button" data-copy="embed-top">Copy</button></div>
+            <ol class="steps" start="2">
+              <li>Drag the embed's bottom edge up to make it as small as Notion allows. It shows nothing unless you turned on the view count.</li>
+              <li>To see how many readers get to the end, add a second embed at the very bottom of the page with this link:</li>
+            </ol>
+            <div class="copy-row"><pre class="code" id="embed-end"></pre><button class="btn small" type="button" data-copy="embed-end">Copy</button></div>
+            <p class="mute">Notion only loads an embed when it scrolls into view, which is how Footfall knows a reader reached the bottom. Views you make while editing in Notion aren't counted.</p>
+          </div>
+          <div id="install-script" hidden>
+            <p>Add this line to your site's custom code (in Super, it goes under Code, then Head). It counts every page on the site and notes when readers scroll to the end.</p>
+            <div class="copy-row"><pre class="code" id="script-tag"></pre><button class="btn small" type="button" data-copy="script-tag">Copy</button></div>
+          </div>
+        </div>
+
+        <div class="card" id="share-box">
+          <h2>Share these numbers</h2>
+          <p class="quiet">Make a private link that shows this page's numbers, read-only, to anyone who has it: a client, a teammate, a sponsor.</p>
+          <div id="share-on" hidden>
+            <div class="copy-row"><pre class="code" id="share-link"></pre><button class="btn small" type="button" data-copy="share-link">Copy</button></div>
+            <button id="share-off" class="btn small danger" type="button">Turn the link off</button>
+          </div>
+          <button id="share-make" class="btn" type="button">Make a share link</button>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="settings" hidden>
+        <button id="settings-back" class="btn link" type="button">← All pages</button>
+        <h1>Settings</h1>
+        <form id="tz-form" class="card" novalidate>
+          <label>Time zone <span class="hint">Days and hours are counted in this time zone, like Europe/London or America/New_York.</span><input name="timezone" id="tz" list="tz-list" autocomplete="off"></label>
+          <datalist id="tz-list"></datalist>
+          <p id="tz-error" class="error" role="alert" hidden></p>
+          <div class="actions"><button class="btn primary" type="submit">Save</button><button id="tz-mine" class="btn" type="button">Use this computer's</button></div>
+          <p class="mute">The change applies to new views. Earlier days stay as they were counted.</p>
+        </form>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="../app/app.js"></script>
+</body>
+</html>
